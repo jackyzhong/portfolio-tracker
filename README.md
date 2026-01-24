@@ -17,7 +17,6 @@
 
 ## User Stories  
 
-    As a user,
 - I'd like to add a purchase or sale of an investment to my ledger
 - I'd like to see a list of all the investments on my ledger and their total costs basis, total fees, etc.
 - I'd like to see a specific transaction detail for a given investment (time, date, amount, etc.)
