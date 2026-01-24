@@ -1,10 +1,12 @@
 # My Personal Project
 
-## A subtitle
+## Investment Portfolio Tracking System
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
 
-An example of text with **bold** and *italic* fonts.  
+### - What will the application do?
+- The **Investment Portfolio Tracking System** will record and ledger investment purchases and sales and encode transaction metadata with each entry. The application will provide easy data for users when calculating the gains and losses of their investment portfolio by providing dollar-cost averaging, transaction fee tracking, and  adjusted cost basis calculations.
+### - Who will use it?
+- Individuals that currently have a difficult time keeping track of their Investment Portfolios. Users with investments across multiple brokerages and places who need a single central record.
+### - Why is this project of interest to me?
+- I would like to use the software construction skills learned in the class to solve problems in the financial world. This project is an ideal blend of financial information while being relevant to course requirements.
+
