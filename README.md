@@ -4,7 +4,7 @@
 
 
 ### - What will the application do?
-- The **Investment Portfolio Tracking System** will record and ledger investment purchases and sales and encode transaction metadata with each entry. The application will provide easy data for users when calculating the gains and losses of their investment portfolio by providing dollar-cost averaging, transaction fee tracking, and  adjusted cost basis calculations.
+- The **Investment Portfolio Tracking System** will record and ledger investment purchases and sales, as well as encode transaction metadata (time, date, fees, etc.) with each entry. The application will provide easy data for users when calculating the gains and losses of their investment portfolio by providing dollar-cost averaging, transaction fee tracking, and  adjusted cost basis calculations.
 ### - Who will use it?
 - Individuals that currently have a difficult time keeping track of their Investment Portfolios. Users with investments across multiple brokerages and places who need a single central record.
 ### - Why is this project of interest to me?
