@@ -4,44 +4,68 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class Asset {
-    private List<Transaction> transactions;
+    private List<Transaction> tradeList;
     private String name;
 
     // EFFECTS: Creates a new named Asset object with no transactions currently
     // recorded.
     public Asset(String name) {
-        transactions = new ArrayList<>();
+        tradeList = new ArrayList<>();
         this.name = name;
     }
 
     // EFFECTS: returns name of Asset
     public String getName() {
-        // TODO: Write method
+        return name;
     }
 
     // EFFECTS: returns list of Asset's Transactions
     public List<Transaction> getTradeList() {
-        // TODO: Write method
+        return tradeList;
     }
 
     // EFFECTS: returns quantity of Asset currently held
     public long getCurrentQuantity() {
-        // TODO: Write method
+        long returnQuantity = 0;
+        for (Transaction trade : tradeList) {
+            if (trade.getDealType().equals("BUY")) {
+                returnQuantity = returnQuantity + trade.getQuantity();
+            } else if (trade.getDealType().equals("SELL")) {
+                returnQuantity = returnQuantity - trade.getQuantity();
+            } 
+        } 
+        return returnQuantity;
     }
 
-    // EFFECTS: Adds a Transaction to the Asset's trade list
+    // MODIFIES: this
+    // EFFECTS: Adds a Transaction to the Asset's trade list if not already in list.
+    //          Does nothing if already in list.
     public void addTrade(Transaction trade) {
-        // TODO: Write method
+        if (!tradeList.contains(trade)) {
+            tradeList.add(trade);
+        }
     }
 
     // EFFECTS: Returns the total dollar amount of buy trades
     public long getTotalDollarBuys() {
-        // TODO: Write method
+        long returnAmt = 0;
+        for (Transaction trade : tradeList) {
+            if (trade.getDealType().equals("BUY")) {
+                returnAmt = returnAmt + trade.getDollarAmount();
+            } 
+        } 
+        return returnAmt;
     }
 
     // EFFECTS: Returns the total dollar amount of sell trades
     public long getTotalDollarSells() {
-        // TODO: Write method
+        long returnAmt = 0;
+        for (Transaction trade : tradeList) {
+            if (trade.getDealType().equals("SELL")) {
+                returnAmt = returnAmt + trade.getDollarAmount();
+            } 
+        } 
+        return returnAmt;
     }
 
 }

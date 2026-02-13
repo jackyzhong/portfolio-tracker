@@ -19,6 +19,7 @@ public class TestAsset {
         t1 = new Transaction(testAsset, "BUY", 1, 100, LocalDate.of(2025, 1, 1));
         t2 = new Transaction(testAsset, "SELL", 1, 75, LocalDate.of(2024, 6, 30));
         t3 = new Transaction(testAsset, "BUY", 2, 67, LocalDate.of(2025, 2, 12));
+        t4 = new Transaction(testAsset, "SELL", 1, 75, LocalDate.of(2024, 6, 30));
     }
 
     @Test
@@ -39,6 +40,11 @@ public class TestAsset {
         assertEquals(t3,testAsset.getTradeList().get(1));
         assertEquals(100 + 2*67,testAsset.getTotalDollarBuys());
         assertEquals(3,testAsset.getCurrentQuantity());
+
+        testAsset.addTrade(t1); // Test repeat is not added
+        assertEquals(2,testAsset.getTradeList().size());
+        assertEquals(100 + 2*67,testAsset.getTotalDollarBuys());
+        assertEquals(3,testAsset.getCurrentQuantity());
     }
 
     @Test
@@ -49,16 +55,9 @@ public class TestAsset {
         assertEquals(75,testAsset.getTotalDollarSells()); // Ignores buys
         assertEquals(100,testAsset.getTotalDollarBuys()); // Ignores sells
 
-        // Repeat test
-        testAsset.addTrade(t1);
-        testAsset.addTrade(t2);
-        assertEquals(0,testAsset.getCurrentQuantity());
-        assertEquals(150,testAsset.getTotalDollarSells());
-        assertEquals(200,testAsset.getTotalDollarBuys());
-
         // Remaining quantity
         testAsset.addTrade(t3);
-        testAsset.addTrade(t2);
+        testAsset.addTrade(t4);
         assertEquals(1,testAsset.getCurrentQuantity());
 
     }
@@ -70,9 +69,4 @@ public class TestAsset {
         assertEquals(-1,testAsset.getCurrentQuantity());
     }
 
-
-    @Test
-    void testInvalidTransaction() {
-        // stub, to dev check for invalid transcations
-    }
 }
