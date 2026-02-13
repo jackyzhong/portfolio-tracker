@@ -23,27 +23,27 @@ public class TestAsset {
     }
 
     @Test
-    void TestConstructor() {
+    void testConstructor() {
         assertEquals("TSX60", testAsset.getName());
         assertEquals(0, testAsset.getTradeList().size());
     }
 
     @Test
     void testBuys() {
-        testAsset.addTrade(t1);
+        testAsset.addTrade(t1); // verify only one trade is added
         assertEquals(1,testAsset.getTradeList().size());
         assertEquals(100,testAsset.getTotalDollarBuys());
 
-        testAsset.addTrade(t3);
+        testAsset.addTrade(t3); // verify two trades total, and total dollar amounts are added
         assertEquals(2,testAsset.getTradeList().size());
         assertEquals(t1,testAsset.getTradeList().get(0));
         assertEquals(t3,testAsset.getTradeList().get(1));
-        assertEquals(100 + 2*67,testAsset.getTotalDollarBuys());
+        assertEquals(100 + 2 * 67,testAsset.getTotalDollarBuys());
         assertEquals(3,testAsset.getCurrentQuantity());
 
         testAsset.addTrade(t1); // Test repeat is not added
         assertEquals(2,testAsset.getTradeList().size());
-        assertEquals(100 + 2*67,testAsset.getTotalDollarBuys());
+        assertEquals(100 + 2 * 67,testAsset.getTotalDollarBuys());
         assertEquals(3,testAsset.getCurrentQuantity());
     }
 
@@ -55,8 +55,7 @@ public class TestAsset {
         assertEquals(75,testAsset.getTotalDollarSells()); // Ignores buys
         assertEquals(100,testAsset.getTotalDollarBuys()); // Ignores sells
 
-        // Remaining quantity
-        testAsset.addTrade(t3);
+        testAsset.addTrade(t3); // test for remainder quantity
         testAsset.addTrade(t4);
         assertEquals(1,testAsset.getCurrentQuantity());
 

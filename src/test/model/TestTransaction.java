@@ -26,7 +26,7 @@ public class TestTransaction {
         assertEquals(4,t1.getQuantity());
         assertEquals(63,t1.getUnitPrice());
         assertEquals(LocalDate.of(2025,1,1),t1.getTradeDate());
-        assertEquals(4*63,t1.getDollarAmount());
+        assertEquals(4 * 63,t1.getDollarAmount());
     }
 
     @Test
@@ -45,7 +45,7 @@ public class TestTransaction {
         t1.setUnitPrice(25);
         assertEquals(25,t1.getUnitPrice());
 
-        assertEquals(7*25,t1.getDollarAmount());
+        assertEquals(7 * 25,t1.getDollarAmount());
 
         t1.setTradeDate(LocalDate.of(2024,7,31));
         assertEquals(LocalDate.of(2024,7,31),t1.getTradeDate());

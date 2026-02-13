@@ -3,11 +3,12 @@ package model;
 import java.time.LocalDate;
 
 public class Transaction {
-    private long unitPrice; // Using long for decimal precision over a double (doubles stored as binary floating type)
-    private long quantity; // Using long for storing decimal information (fractional shares, for example)
-    private String dealType; // Either "buy" or "sell" 
-    private LocalDate date; // Transaction date
     private Asset refAsset; // Asset reference
+    private String dealType; // Either "buy" or "sell" 
+    private long quantity; // Using long for storing decimal information (fractional shares, for example)
+    private long unitPrice; // Using long for decimal precision over a double (doubles stored as binary floating type)
+    private LocalDate date; // Transaction date
+
 
     // REQUIRES: A parent Asset object that is referenced to the transaction
     // EFFECTS: Creates a transaction record of the parent Asset with the given deal type, quantity,
