@@ -14,8 +14,9 @@ public class Transaction {
     //          unit price, and date.
     public Transaction(Asset refAsset, String dealType, long amount, long unitPrice, LocalDate date) {
         this.refAsset = refAsset;
-        this.quantity = amount;
         this.dealType = dealType;
+        this.quantity = amount;
+        this.unitPrice = unitPrice;
         this.date = date;
     }
 
@@ -23,52 +24,52 @@ public class Transaction {
 
     // MODIFIES: this
     public void setAsset(Asset newAsset) {
-        // TODO: Write method
+        this.refAsset = newAsset;
     }
 
     // MODIFIES: this
     public void setDealType(String newDealType) {
-        // TODO: Write method
+        this.dealType = newDealType;
     }
 
     // MODIFIES: this
     public void setQuantity(long newAmount) {
-        // TODO: Write method
+        this.quantity = newAmount;
     }
 
     // MODIFIES: this
     public void setUnitPrice(long newUnitPrice) {
-        // TODO: Write method
+        this.unitPrice = newUnitPrice;
     }
 
     // MODIFIES: this
     public void setTradeDate(LocalDate newDate) {
-        // TODO: Write method
+        this.date = newDate;
     }
 
     // Getters
     public Asset getAsset() {
-        // TODO: Write method
+        return refAsset;
     }
 
     public String getDealType() {
-        // TODO: Write method
+        return dealType;
     }
 
     public long getQuantity() {
-        // TODO: Write method
+        return quantity;
     }
 
     public long getUnitPrice() {
-        // TODO: Write method
+        return unitPrice;
     }
 
-    public long getTradeDate() {
-        // TODO: Write method
+    public LocalDate getTradeDate() {
+        return date;
     }
     
     public long getDollarAmount() {
-        // TODO: Write method
+        return getQuantity() * getUnitPrice();
     }
 
 }
