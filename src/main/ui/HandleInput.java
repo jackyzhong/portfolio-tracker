@@ -47,4 +47,23 @@ public class HandleInput {
             }
         }
     }
+
+    // EFFECTS: Ask user for Buy or Sell
+    public String askTradeType() {        
+        String selection = "";  // force entry into loop
+
+        while (!(selection.equals("b") || selection.equals("s"))) {
+            System.out.println("\nWhat kind of transaction was this? Select from:");
+            System.out.println("\tB -> Purchase/Buy");
+            System.out.println("\tS -> Sale");
+            selection = input.next();
+            selection = selection.toLowerCase();
+        }
+
+        if (selection.equals("b")) {
+            return "BUY";
+        } else {
+            return "SELL";
+        }
+    }
 }

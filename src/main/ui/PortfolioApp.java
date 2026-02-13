@@ -91,7 +91,7 @@ public class PortfolioApp {
         
         // Get transaction data from user
         Asset asset = selectAsset();
-        String dealType = askTradeType();
+        String dealType = input.askTradeType();
         long quantity = input.readLong("How many units of the asset were traded? Input number below.");
         long unitPrice = input.readLong("What was the per unit price for the asset traded? Input number below.");
         LocalDate tradeDate = input.readDate();
@@ -104,13 +104,13 @@ public class PortfolioApp {
 
     // EFFECTS: View a summary of the portfolio
     private void doViewSummary() {
-       System.out.println("\nList of investments:");
-       for (Asset a : userPortfolio) {
-        System.out.println("- " + a.getName().toUpperCase());
-       }
-       System.out.println("End of list.");
+        System.out.println("\nList of investments:");
+        for (Asset a : userPortfolio) {
+            System.out.println("- " + a.getName().toUpperCase());
+        }
+        System.out.println("End of list.");
 
-       holdScreen();
+        holdScreen();
     }
 
     // EFFECTS: Ask user for asset; then display the asset's transactions
@@ -129,6 +129,7 @@ public class PortfolioApp {
     // EFFECTS: Ask user for asset; then display the asset's realized P/L
     private void doViewAssetPerformance() {
         Asset asset = selectAsset();
+
         
 
     }
@@ -156,7 +157,7 @@ public class PortfolioApp {
         }
     }
 
-    // EFFECTS: Helper function to find and return an Asset
+    // EFFECTS: Helper function to find and return an Asset. Return null if none found
     private Asset findAsset(String name) {
         for (Asset asset : userPortfolio) {
             if (asset.getName().equals(name)) {
@@ -166,31 +167,12 @@ public class PortfolioApp {
         return null;
     }
 
-    // EFFECTS: Ask user for Buy or Sell
-    private String askTradeType() {        
-        String selection = "";  // force entry into loop
-
-        while (!(selection.equals("b") || selection.equals("s"))) {
-            System.out.println("\nWhat kind of transaction was this? Select from:");
-            System.out.println("\tB -> Purchase/Buy");
-            System.out.println("\tS -> Sale");
-            selection = scan.next();
-            selection = selection.toLowerCase();
-        }
-
-        if (selection.equals("b")) {
-            return "BUY";
-        } else {
-            return "SELL";
-        }
-    }
-
     // EFFECTS: Holds the user at current prompt, wherever called
     private void holdScreen() {
         System.out.println("\nEnter 'q' to go back to the menu.");
         String selection = scan.next();
         while (!selection.equals("q")) {
-            continue;
+            selection = scan.nextLine();
         }
     }
     
