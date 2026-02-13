@@ -2,6 +2,10 @@ package model;
 
 import java.time.LocalDate;
 
+// This class represents any transaction that is associated with a certain investment. 
+// A transaction (or referred to as a "trade") has information indicating the type (purchase or sale), 
+// how many units, the price of each unit, and the date of transaction.
+
 public class Transaction {
     private Asset refAsset; // Asset reference
     private String dealType; // Either "buy" or "sell" 

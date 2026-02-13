@@ -3,6 +3,10 @@ package model;
 import java.util.List;
 import java.util.ArrayList;
 
+// This class collects the Transaction type per Asset each trade is mapped to. The Asset class allows the user
+// to access the list of trades associated with an investment and reports financial performance to the user, as
+// well as current account balances (units, amounts sold or bought in units or dollars).
+
 public class Asset {
     private List<Transaction> tradeList;
     private String name;

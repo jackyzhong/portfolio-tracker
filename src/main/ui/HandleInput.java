@@ -3,6 +3,8 @@ package ui;
 import java.time.LocalDate;
 import java.util.Scanner;
 
+// This class is responsible for handling inputs from the user and returning them to the program per prompt.
+
 public class HandleInput {
     private Scanner input;
 

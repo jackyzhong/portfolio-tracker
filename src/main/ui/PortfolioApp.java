@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.time.LocalDate;
 
+// This class is responsible for running the command line UI for the portfolio app.
+
 public class PortfolioApp {
     private Scanner scan;
     private List<Asset> userPortfolio;
