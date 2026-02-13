@@ -13,6 +13,10 @@ public class Asset {
         this.name = name;
     }
 
+    // EFFECTS: returns number of Asset currently held
+    public int getCurrentQuantity() {
+        // TODO: Write method
+    }
 
     // EFFECTS: Creates a new transaction and adds it to the Asset's transaction list
     public void addTransaction(int quantity, String type) {
@@ -29,8 +33,4 @@ public class Asset {
         // TODO: Write method
     }
 
-    // EFFECTS: returns number of Asset currently held
-    public int getCurrentQuantity() {
-        // TODO: Write method
-    }
 }
