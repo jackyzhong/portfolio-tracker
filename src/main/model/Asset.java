@@ -16,7 +16,7 @@ public class Asset {
 
     // EFFECTS: returns name of Asset
     public String getName() {
-        return name;
+        return name.toUpperCase();
     }
 
     // EFFECTS: returns list of Asset's Transactions

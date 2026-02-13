@@ -66,4 +66,13 @@ public class HandleInput {
             return "SELL";
         }
     }
+
+    // EFFECTS: Holds the user at current prompt, wherever called
+    public void holdScreen() {
+        System.out.println("\nEnter 'q' to go back to the menu.");
+        String selection = input.next();
+        while (!selection.equals("q")) {
+            selection = input.nextLine();
+        }
+    }
 }

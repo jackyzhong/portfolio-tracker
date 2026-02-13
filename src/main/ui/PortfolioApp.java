@@ -106,32 +106,34 @@ public class PortfolioApp {
     private void doViewSummary() {
         System.out.println("\nList of investments:");
         for (Asset a : userPortfolio) {
-            System.out.println("- " + a.getName().toUpperCase());
+            System.out.println("- " + a.getName());
         }
         System.out.println("End of list.");
 
-        holdScreen();
+        input.holdScreen();
     }
 
     // EFFECTS: Ask user for asset; then display the asset's transactions
     private void doViewAssetDetails() {
         Asset asset = selectAsset();
-        System.out.println("\nTransactions for " + asset.getName().toUpperCase() + ":");
+        System.out.println("\nTransactions for " + asset.getName() + ":");
         for (Transaction t : asset.getTradeList()) {
             System.out.print(t.getDealType() + " " + t.getQuantity() + " units @ $");
             System.out.println(t.getUnitPrice() + " on " + t.getTradeDate());
         }
         System.out.println("End of list.");
 
-        holdScreen();
+        input.holdScreen();
     }
 
     // EFFECTS: Ask user for asset; then display the asset's realized P/L
     private void doViewAssetPerformance() {
         Asset asset = selectAsset();
+        long dollarReturn = asset.getTotalDollarSells() - asset.getTotalDollarBuys();
+        System.out.print("\nTotal position realized for " + asset.getName() + ": ");
+        System.out.println("$" + dollarReturn);
 
-        
-
+        input.holdScreen();
     }
 
     // MODIFIES: this
@@ -143,7 +145,7 @@ public class PortfolioApp {
             System.out.print("\nWhat is the identifier for your investment?");
             System.out.println("(ticker symbol, etc.) Non case-sensitive.");
             selection = scan.next();
-            selection = selection.toLowerCase();
+            selection = selection.toUpperCase();
         }
 
         if (findAsset(selection) == null) {
@@ -152,7 +154,7 @@ public class PortfolioApp {
             userPortfolio.add(newAsset);
             return newAsset;
         } else {
-            System.out.println("\nInvestment " + selection.toUpperCase() + " found!");
+            System.out.println("\nInvestment " + selection + " found!");
             return findAsset(selection);
         }
     }
@@ -160,20 +162,11 @@ public class PortfolioApp {
     // EFFECTS: Helper function to find and return an Asset. Return null if none found
     private Asset findAsset(String name) {
         for (Asset asset : userPortfolio) {
-            if (asset.getName().equals(name)) {
+            if (asset.getName().equals(name.toUpperCase())) {
                 return asset;
             }
         }
         return null;
-    }
-
-    // EFFECTS: Holds the user at current prompt, wherever called
-    private void holdScreen() {
-        System.out.println("\nEnter 'q' to go back to the menu.");
-        String selection = scan.next();
-        while (!selection.equals("q")) {
-            selection = scan.nextLine();
-        }
     }
     
 }
