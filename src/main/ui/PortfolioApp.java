@@ -3,6 +3,8 @@ package ui;
 import model.*;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
 
@@ -18,8 +20,10 @@ public class PortfolioApp {
     // MODIFIES: this
     // EFFECTS: processes user input
     public void run() { // Adapted from the TellerApp project provided in Lecture
-        boolean keepGoing = true;
+        Boolean keepGoing = true;
         String command = null;
+
+        init();
 
         while (keepGoing) {
             displayMenu();
@@ -39,11 +43,11 @@ public class PortfolioApp {
     // EFFECTS: displays menu of options to user
     private void displayMenu() {
         System.out.println("\nSelect from:");
-        System.out.println("\t[A] -> Add a transaction");
-        System.out.println("\t[V] -> View a summary of your investments");
-        System.out.println("\t[D] -> View details of an investment");
-        System.out.println("\t[P] -> View the performance of an investment");
-        System.out.println("\t[Q] -> Quit program");
+        System.out.println("\tA -> Add a transaction");
+        System.out.println("\tV -> View a summary of your investments");
+        System.out.println("\tD -> View details of an investment");
+        System.out.println("\tP -> View the performance of an investment");
+        System.out.println("\tQ -> Quit program");
     }
 
     // MODIFIES: this
@@ -67,18 +71,12 @@ public class PortfolioApp {
     private void doAddTransaction() {
 
         // Transaction data
-        String tradeDealType = null;
-        long tradeQuantity = 0;
-        long tradeUnitPrice = 0;
         LocalDate tradeDate = null;
 
-        selectAsset();
-        System.out.println("\nWhat kind of transaction was this? Select from:");
-        System.out.println("\t[B] -> Purchase/Buy");
-        System.out.println("\t[S] -> Sale");
-
-        // TODO: Finish code
-
+        Asset asset = selectAsset();
+        String tradeDealType = askTradeType();
+        long tradeQuantity = askTradeQuantity();
+        long tradeUnitPrice = askUnitPrice();
 
     }
 
@@ -89,24 +87,30 @@ public class PortfolioApp {
 
     // EFFECTS: Ask user for asset; then display the asset's transactions
     private void doViewAssetDetails() {
-                // TODO: Write method
+            Asset asset = selectAsset();
+
     }
 
     // EFFECTS: Ask user for asset; then display the asset's realized P/L
     private void doViewAssetPerformance() {
-                // TODO: Write method
+            Asset asset = selectAsset();
+
     }
 
     // EFFECTS: User prompt to select an asset
     private Asset selectAsset() {
-        System.out.println("\nWhat is the identifier for your investment? (ticker symbol, etc.)");
-        String assetName = input.nextLine();
+        String selection = "";  // force entry into loop
 
-        if (findAsset(assetName) != null) {
+        while (selection.equals("")) {
+            System.out.println("\nWhat is the identifier for your investment? (ticker symbol, etc.) Case-sensitive.");
+            selection = input.next();
+        }
+
+        if (findAsset(selection) == null) {
             System.out.println("\nNo investment found. New investment created.");
-            return new Asset(assetName);
+            return new Asset(selection);
         } else {
-            return findAsset(assetName);
+            return findAsset(selection);
         }
     }
 
@@ -120,4 +124,65 @@ public class PortfolioApp {
         return null;
     }
 
+    // EFFECTS: Initialize the Portfolio app
+    private void init() {
+        input = new Scanner(System.in);
+        userPortfolio = new ArrayList<>();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Ask user for Buy or Sell
+    private String askTradeType() {        
+        String selection = "";  // force entry into loop
+
+        while (!(selection.equals("b") || selection.equals("s"))) {
+            System.out.println("\nWhat kind of transaction was this? Select from:");
+            System.out.println("\tB -> Purchase/Buy");
+            System.out.println("\tS -> Sale");
+            selection = input.next();
+            selection = selection.toLowerCase();
+        }
+
+        if (selection.equals("b")) {
+            return "BUY";
+        } else {
+            return "SELL";
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Ask user for trade quantity
+    private long askTradeQuantity() {     
+        long returnQuantity = 0;
+        
+        while (true) {
+            try {
+                System.out.println("\nHow many units of the asset were traded? Input number below.");
+                returnQuantity = input.nextLong();
+                return returnQuantity;
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input. Please provide a number only.");
+                input.nextLine();
+            }
+        }
+
+    // MODIFIES: this
+    // EFFECTS: Ask user for unit price
+    private long askUnitPrice() {     
+        long returnAmt = 0;
+        
+        while (true) {
+            try {
+                System.out.println("\nWhat was the per unit price for the asset traded? Input number below.");
+                returnAmt = input.nextLong();
+                return returnAmt;
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid input. Please provide a number only.");
+                input.nextLine();
+            }
+        }
+        
+    }
+
+    
 }
