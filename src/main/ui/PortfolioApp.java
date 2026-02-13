@@ -4,17 +4,27 @@ import model.*;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
 
 public class PortfolioApp {
-    private Scanner input;
+    private Scanner scan;
     private List<Asset> userPortfolio;
+    private HandleInput input;
 
     // EFFECTS: runs the application
     public PortfolioApp() {
         run();
+    }
+
+    // EFFECTS: Initialize the Portfolio app
+    private void init() {
+        scan = new Scanner(System.in);
+        userPortfolio = new ArrayList<>();
+        input = new HandleInput();
+
+        System.out.println("\nWelcome to your investment portfolio app.");
+
     }
 
     // MODIFIES: this
@@ -27,7 +37,7 @@ public class PortfolioApp {
 
         while (keepGoing) {
             displayMenu();
-            command = input.next();
+            command = scan.next();
             command = command.toLowerCase();
 
             if (command.equals("q")) {
@@ -40,7 +50,7 @@ public class PortfolioApp {
         System.out.println("\nGoodbye!");
     }
 
-    // EFFECTS: displays menu of options to user
+    // EFFECTS: displays main menu of options to user
     private void displayMenu() {
         System.out.println("\nSelect from:");
         System.out.println("\tA -> Add a transaction");
@@ -51,7 +61,7 @@ public class PortfolioApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: Proccesses user commands
+    // EFFECTS: Proccesses user commands from main menu
     private void processMenuCommand(String command) {
         if (command.equals("a")) {
             doAddTransaction();
@@ -69,15 +79,18 @@ public class PortfolioApp {
     // MODIFIES: this
     // EFFECTS: Adds a transaction. Checks for asset, if none found, create a new one.
     private void doAddTransaction() {
-
-        // Transaction data
-        LocalDate tradeDate = null;
-
+        
+        // Get transaction data from user
         Asset asset = selectAsset();
-        String tradeDealType = askTradeType();
-        long tradeQuantity = askTradeQuantity();
-        long tradeUnitPrice = askUnitPrice();
+        String dealType = askTradeType();
+        long quantity = input.readLong("How many units of the asset were traded? Input number below.");
+        long unitPrice = input.readLong("What was the per unit price for the asset traded? Input number below.");
+        LocalDate tradeDate = input.readDate();
 
+        // Add transaction data to selected Asset
+        Transaction trade = new Transaction(asset,dealType,quantity,unitPrice,tradeDate);
+        asset.addTrade(trade);
+        System.out.println("Transaction added!");
     }
 
     // EFFECTS: View a summary of the portfolio
@@ -87,34 +100,41 @@ public class PortfolioApp {
 
     // EFFECTS: Ask user for asset; then display the asset's transactions
     private void doViewAssetDetails() {
-            Asset asset = selectAsset();
+        Asset asset = selectAsset();
+        // TODO: Write method
 
     }
 
     // EFFECTS: Ask user for asset; then display the asset's realized P/L
     private void doViewAssetPerformance() {
-            Asset asset = selectAsset();
+        Asset asset = selectAsset();
+        // TODO: Write method
 
     }
 
-    // EFFECTS: User prompt to select an asset
+    // MODIFIES: this
+    // EFFECTS: User prompt to select an asset, creates new one if none found
     private Asset selectAsset() {
         String selection = "";  // force entry into loop
 
         while (selection.equals("")) {
-            System.out.println("\nWhat is the identifier for your investment? (ticker symbol, etc.) Case-sensitive.");
-            selection = input.next();
+            System.out.println("\nWhat is the identifier for your investment? (ticker symbol, etc.) Non case-sensitive.");
+            selection = scan.next();
+            selection = selection.toLowerCase();
         }
 
         if (findAsset(selection) == null) {
             System.out.println("\nNo investment found. New investment created.");
-            return new Asset(selection);
+            Asset newAsset = new Asset(selection);
+            userPortfolio.add(newAsset);
+            return newAsset;
         } else {
+            System.out.println("\nInvestment " + selection.toUpperCase() + " found!");
             return findAsset(selection);
         }
     }
 
-    // EFFECTS: Helper function to find Asset
+    // EFFECTS: Helper function to find and return an Asset
     private Asset findAsset(String name) {
         for (Asset asset : userPortfolio) {
             if (asset.getName().equals(name)) {
@@ -124,13 +144,6 @@ public class PortfolioApp {
         return null;
     }
 
-    // EFFECTS: Initialize the Portfolio app
-    private void init() {
-        input = new Scanner(System.in);
-        userPortfolio = new ArrayList<>();
-    }
-
-    // MODIFIES: this
     // EFFECTS: Ask user for Buy or Sell
     private String askTradeType() {        
         String selection = "";  // force entry into loop
@@ -139,7 +152,7 @@ public class PortfolioApp {
             System.out.println("\nWhat kind of transaction was this? Select from:");
             System.out.println("\tB -> Purchase/Buy");
             System.out.println("\tS -> Sale");
-            selection = input.next();
+            selection = scan.next();
             selection = selection.toLowerCase();
         }
 
@@ -149,40 +162,5 @@ public class PortfolioApp {
             return "SELL";
         }
     }
-
-    // MODIFIES: this
-    // EFFECTS: Ask user for trade quantity
-    private long askTradeQuantity() {     
-        long returnQuantity = 0;
-        
-        while (true) {
-            try {
-                System.out.println("\nHow many units of the asset were traded? Input number below.");
-                returnQuantity = input.nextLong();
-                return returnQuantity;
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please provide a number only.");
-                input.nextLine();
-            }
-        }
-
-    // MODIFIES: this
-    // EFFECTS: Ask user for unit price
-    private long askUnitPrice() {     
-        long returnAmt = 0;
-        
-        while (true) {
-            try {
-                System.out.println("\nWhat was the per unit price for the asset traded? Input number below.");
-                returnAmt = input.nextLong();
-                return returnAmt;
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please provide a number only.");
-                input.nextLine();
-            }
-        }
-        
-    }
-
     
 }
