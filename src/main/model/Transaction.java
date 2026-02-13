@@ -20,23 +20,37 @@ public class Transaction {
     }
 
     // Setters
-    public String setDealType(String dealType) {
+
+    // MODIFIES: this
+    public void setAsset(Asset newAsset) {
         // TODO: Write method
     }
 
-    public long setQuantity(long amount) {
+    // MODIFIES: this
+    public void setDealType(String newDealType) {
         // TODO: Write method
     }
 
-    public long setUnitPrice(long unitPrice) {
+    // MODIFIES: this
+    public void setQuantity(long newAmount) {
         // TODO: Write method
     }
 
-    public long setTradeDate(LocalDate date) {
+    // MODIFIES: this
+    public void setUnitPrice(long newUnitPrice) {
+        // TODO: Write method
+    }
+
+    // MODIFIES: this
+    public void setTradeDate(LocalDate newDate) {
         // TODO: Write method
     }
 
     // Getters
+    public Asset getAsset() {
+        // TODO: Write method
+    }
+
     public String getDealType() {
         // TODO: Write method
     }
@@ -49,12 +63,12 @@ public class Transaction {
         // TODO: Write method
     }
 
-    public long getDollarAmount() {
-        // TODO: Write method
-    }
-
     public long getTradeDate() {
         // TODO: Write method
     }
     
+    public long getDollarAmount() {
+        // TODO: Write method
+    }
+
 }
