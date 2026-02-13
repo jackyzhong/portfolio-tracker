@@ -23,6 +23,15 @@ public class PortfolioApp {
         userPortfolio = new ArrayList<>();
         input = new HandleInput();
 
+        // Adding examples 
+        Asset testAsset = new Asset("aapl");
+        userPortfolio.add(testAsset);
+
+        Transaction t1 = new Transaction(testAsset,"BUY",50,250,LocalDate.of(2024,6,30));
+        Transaction t2 = new Transaction(testAsset,"SELL",10,300,LocalDate.now());
+        testAsset.addTrade(t1);
+        testAsset.addTrade(t2);
+
         System.out.println("\nWelcome to your investment portfolio app.");
 
     }
@@ -95,20 +104,32 @@ public class PortfolioApp {
 
     // EFFECTS: View a summary of the portfolio
     private void doViewSummary() {
-        // TODO: Write method
+       System.out.println("\nList of investments:");
+       for (Asset a : userPortfolio) {
+        System.out.println("- " + a.getName().toUpperCase());
+       }
+       System.out.println("End of list.");
+
+       holdScreen();
     }
 
     // EFFECTS: Ask user for asset; then display the asset's transactions
     private void doViewAssetDetails() {
         Asset asset = selectAsset();
-        // TODO: Write method
+        System.out.println("\nTransactions for " + asset.getName().toUpperCase() + ":");
+        for (Transaction t : asset.getTradeList()) {
+            System.out.print(t.getDealType() + " " + t.getQuantity() + " units @ $");
+            System.out.println(t.getUnitPrice() + " on " + t.getTradeDate());
+        }
+        System.out.println("End of list.");
 
+        holdScreen();
     }
 
     // EFFECTS: Ask user for asset; then display the asset's realized P/L
     private void doViewAssetPerformance() {
         Asset asset = selectAsset();
-        // TODO: Write method
+        
 
     }
 
@@ -118,7 +139,8 @@ public class PortfolioApp {
         String selection = "";  // force entry into loop
 
         while (selection.equals("")) {
-            System.out.println("\nWhat is the identifier for your investment? (ticker symbol, etc.) Non case-sensitive.");
+            System.out.print("\nWhat is the identifier for your investment?");
+            System.out.println("(ticker symbol, etc.) Non case-sensitive.");
             selection = scan.next();
             selection = selection.toLowerCase();
         }
@@ -160,6 +182,15 @@ public class PortfolioApp {
             return "BUY";
         } else {
             return "SELL";
+        }
+    }
+
+    // EFFECTS: Holds the user at current prompt, wherever called
+    private void holdScreen() {
+        System.out.println("\nEnter 'q' to go back to the menu.");
+        String selection = scan.next();
+        while (!selection.equals("q")) {
+            continue;
         }
     }
     
