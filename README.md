@@ -1,4 +1,4 @@
-# My Personal Project
+# My CPSC 210 Personal Project
 
 ## Personal Investment Portfolio Tracking System
 
@@ -21,4 +21,6 @@
 - I'd like to see a list of all the investments on my record and their total costs basis, total fees, etc.
 - I'd like to see a specific transaction detail for a given investment (time, date, amount, etc.)
 - I'd like to see the total gain/loss of my portfolio, calculated from the purchases and sales of investments.
+- I want to be able to save my portfolio to file (if I so choose)
+- I want to be able to be able to load my portfolio from file (if I so choose)
 
