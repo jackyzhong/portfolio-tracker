@@ -1,0 +1,16 @@
+[
+    {
+        "unitPrice": 250,
+        "date": "2024-06-30",
+        "quantity": 50,
+        "dealType": "BUY",
+        "refAsset": "AAPL"
+    },
+    {
+        "unitPrice": 300,
+        "date": "2026-03-01",
+        "quantity": 10,
+        "dealType": "SELL",
+        "refAsset": "NVDA"
+    }
+]

@@ -3,8 +3,10 @@ package ui;
 import java.time.LocalDate;
 import java.util.Scanner;
 
-// This class is responsible for handling inputs from the user and returning them to the program per prompt.
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+// This class is responsible for handling inputs from the user and returning them to the program per prompt.
+@ExcludeFromJacocoGeneratedReport
 public class HandleInput {
     private Scanner input;
 

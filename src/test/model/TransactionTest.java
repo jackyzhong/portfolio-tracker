@@ -4,9 +4,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.time.LocalDate;
 
-public class TestTransaction {
+@ExcludeFromJacocoGeneratedReport
+public class TransactionTest {
     Asset testAsset;
     Asset newTestAsset;
     Transaction t1;

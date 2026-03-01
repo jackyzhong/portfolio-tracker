@@ -1,21 +1,33 @@
+
 package ui;
 
 import model.*;
+import persistence.*;
 
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDate;
 
 // This class is responsible for running the command line UI for the portfolio app.
-
+@ExcludeFromJacocoGeneratedReport
 public class PortfolioApp {
+    private static final String JSON_STORE = "./data/portfolio.json";
     private Scanner scan;
     private List<Asset> userPortfolio;
     private HandleInput input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the application
     public PortfolioApp() {
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         run();
     }
 
@@ -24,16 +36,6 @@ public class PortfolioApp {
         scan = new Scanner(System.in);
         userPortfolio = new ArrayList<>();
         input = new HandleInput();
-
-        // Adding examples 
-        Asset testAsset = new Asset("aapl");
-        userPortfolio.add(testAsset);
-
-        Transaction t1 = new Transaction(testAsset,"BUY",50,250,LocalDate.of(2024,6,30));
-        Transaction t2 = new Transaction(testAsset,"SELL",10,300,LocalDate.now());
-        testAsset.addTrade(t1);
-        testAsset.addTrade(t2);
-
         System.out.println("\nWelcome to your investment portfolio app.");
 
     }
@@ -68,6 +70,8 @@ public class PortfolioApp {
         System.out.println("\tV -> View a summary of your investments");
         System.out.println("\tD -> View details of an investment");
         System.out.println("\tP -> View the performance of an investment");
+        System.out.println("\tS -> Save portfolio to file");
+        System.out.println("\tL -> Load portfolio from file");
         System.out.println("\tQ -> Quit program");
     }
 
@@ -82,6 +86,10 @@ public class PortfolioApp {
             doViewAssetDetails();
         } else if (command.equals("p")) {
             doViewAssetPerformance();
+        } else if (command.equals("s")) {
+            savePortfolio();
+        } else if (command.equals("l")) {
+            loadPortfolio();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -171,4 +179,27 @@ public class PortfolioApp {
         return null;
     }
     
+    // EFFECTS: saves the portfolio to file
+    private void savePortfolio() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(userPortfolio);
+            jsonWriter.close();
+            System.out.println("Saved portfolio to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads portfolio from file
+    private void loadPortfolio() {
+        try {
+            userPortfolio = jsonReader.read();
+            System.out.println("Loaded portfolio from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
 }
