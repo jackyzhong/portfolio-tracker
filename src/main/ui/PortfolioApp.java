@@ -2,39 +2,32 @@
 package ui;
 
 import model.*;
-import persistence.*;
 
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.time.LocalDate;
 
 // This class is responsible for running the command line UI for the portfolio app.
 @ExcludeFromJacocoGeneratedReport
 public class PortfolioApp {
-    private static final String JSON_STORE = "./data/portfolio.json";
     private Scanner scan;
     private List<Asset> userPortfolio;
     private HandleInput input;
-    private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
+    private JsonHandler jsonHandler;
 
     // EFFECTS: runs the application
-    public PortfolioApp() {
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
+    public PortfolioApp(List<Asset> givenPortfolio) {
+        userPortfolio = givenPortfolio;
+        jsonHandler = new JsonHandler();
         run();
     }
 
     // EFFECTS: Initialize the Portfolio app
     private void init() {
         scan = new Scanner(System.in);
-        userPortfolio = new ArrayList<>();
         input = new HandleInput();
         System.out.println("\nWelcome to your investment portfolio app.");
 
@@ -181,25 +174,12 @@ public class PortfolioApp {
     
     // EFFECTS: saves the portfolio to file
     private void savePortfolio() {
-        try {
-            jsonWriter.open();
-            jsonWriter.write(userPortfolio);
-            jsonWriter.close();
-            System.out.println("Saved portfolio to " + JSON_STORE);
-        } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE);
-        }
+        jsonHandler.savePortfolio(userPortfolio);
     }
 
-    // MODIFIES: this
     // EFFECTS: loads portfolio from file
     private void loadPortfolio() {
-        try {
-            userPortfolio = jsonReader.read();
-            System.out.println("Loaded portfolio from " + JSON_STORE);
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
-        }
+        jsonHandler.loadPortfolio(userPortfolio);
     }
 
 }

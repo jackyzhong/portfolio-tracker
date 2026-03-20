@@ -2,13 +2,21 @@ package gui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import model.Asset;
+
 
 public class MainFrame extends JFrame {
 
     private CardLayout cardLayout;
     private JPanel cardPanel;
+    private List<Asset> userPortfolio;
 
-    public MainFrame() {
+    public MainFrame(List<Asset> givenPortfolio) {
+        userPortfolio = givenPortfolio;
+
         super("Investment Ledger");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1024,600);
