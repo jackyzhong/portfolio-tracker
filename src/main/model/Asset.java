@@ -8,7 +8,7 @@ import java.util.ArrayList;
 // to access the list of trades associated with an investment and reports financial performance to the user, as
 // well as current account balances (units, amounts sold or bought in units or dollars).
 
-public class Asset{
+public class Asset {
     private List<Transaction> tradeList;
     private String name;
 
