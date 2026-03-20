@@ -1,23 +1,62 @@
 package gui;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.text.NumberFormat;
+import java.util.List;
+
+import model.Asset;
+import ui.JsonHandler;
 
 public class HomeView extends JPanel {
     private MainFrame parentFrame;
+    private JsonHandler jsonHandler;
+    private List<Asset> currentPortfolio;
+
+    // UI Labels that need to be updated with live data
+    private JLabel lblCapitalDeployed;
+    private JLabel lblRealizedProceeds;
+    private JLabel lblNetCashFlow;
+    private JLabel lblActivePositions;
 
     public HomeView(MainFrame parentFrame) {
+        jsonHandler = new JsonHandler();
         this.parentFrame = parentFrame;
         setLayout(new BorderLayout(10, 10));
+        currentPortfolio = parentFrame.getPortfolio(); 
 
-        // left side, pie chart
-        JPanel infoPanel = new JPanel(new GridBagLayout());
+        // left side, financial Dashboard
+        JPanel infoPanel = new JPanel(new BorderLayout());
         infoPanel.setBackground(new Color(45, 45, 45));
-        JLabel chartLabel = new JLabel("Pie Chart Placeholder");
-        chartLabel.setForeground(Color.WHITE);
-        infoPanel.add(chartLabel);
+        infoPanel.setBorder(new EmptyBorder(40, 40, 40, 40));
 
-        // right side, nav buttons
+        // header for the dashboard
+        JLabel headerLabel = new JLabel("Portfolio Overview");
+        headerLabel.setForeground(Color.WHITE);
+        headerLabel.setFont(new Font("SansSerif", Font.BOLD, 28));
+        headerLabel.setBorder(new EmptyBorder(0, 0, 30, 0));
+        infoPanel.add(headerLabel, BorderLayout.NORTH);
+
+        // 2x2 Grid for metric cards
+        JPanel gridPanel = new JPanel(new GridLayout(2, 2, 25, 25));
+        gridPanel.setBackground(new Color(45, 45, 45));
+
+        // initialize the tracking labels with default values
+        lblCapitalDeployed = new JLabel("$0.00");
+        lblRealizedProceeds = new JLabel("$0.00");
+        lblNetCashFlow = new JLabel("$0.00");
+        lblActivePositions = new JLabel("0");
+
+        // add cards to grid
+        gridPanel.add(createMetricCard("Total Capital Deployed", lblCapitalDeployed));
+        gridPanel.add(createMetricCard("Total Realized Proceeds", lblRealizedProceeds));
+        gridPanel.add(createMetricCard("Net Cash Flow", lblNetCashFlow));
+        gridPanel.add(createMetricCard("Active Positions", lblActivePositions));
+
+        infoPanel.add(gridPanel, BorderLayout.CENTER);
+
+        // nav buttons on right side
         JPanel buttonPanel = new JPanel(new GridLayout(3, 1, 0, 20));
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(40, 20, 40, 20));
 
@@ -25,9 +64,18 @@ public class HomeView extends JPanel {
         JButton btnLoad = new JButton("Load Data");
         JButton btnSave = new JButton("Save Data");
 
-        // action listener
+        // action listeners
         btnSummary.addActionListener(e -> {
             parentFrame.switchToCard("SUMMARY_SCREEN");
+        });
+
+        btnLoad.addActionListener(e -> {
+            jsonHandler.loadPortfolio(currentPortfolio);
+            refreshData();
+        });
+
+        btnSave.addActionListener(e -> {
+            jsonHandler.savePortfolio(currentPortfolio);
         });
 
         buttonPanel.add(btnSummary);
@@ -36,5 +84,67 @@ public class HomeView extends JPanel {
 
         add(infoPanel, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.EAST);
+        
+        // Run once on startup to show $0.00 properly
+        refreshData(); 
+    }
+
+    // EFFECTS: iterates through the portfolio, recalculates totals, and updates UI
+    public void refreshData() {
+        long totalBuysCents = 0;
+        long totalSellsCents = 0;
+        int activeCount = 0;
+
+        currentPortfolio = parentFrame.getPortfolio();
+
+        if (currentPortfolio != null) {
+            for (Asset asset : currentPortfolio) {
+                totalBuysCents += asset.getTotalDollarBuys();
+                totalSellsCents += asset.getTotalDollarSells();
+                
+                if (asset.getCurrentQuantity() > 0) {
+                    activeCount++;
+                }
+            }
+        }
+
+        long netCashFlowCents = totalSellsCents - totalBuysCents;
+
+        // format the cents into properly displayed currency strings
+        NumberFormat formatter = NumberFormat.getCurrencyInstance();
+        
+        lblCapitalDeployed.setText(formatter.format(totalBuysCents / 100.0));
+        lblRealizedProceeds.setText(formatter.format(totalSellsCents / 100.0));
+        lblNetCashFlow.setText(formatter.format(netCashFlowCents / 100.0));
+        lblActivePositions.setText(String.valueOf(activeCount));
+
+        // colour code the cash flow 
+        if (netCashFlowCents >= 0) {
+            lblNetCashFlow.setForeground(new Color(76, 175, 80));
+        } else {
+            lblNetCashFlow.setForeground(new Color(244, 67, 54));
+        }
+    }
+
+    // EFFECTS: Helper method to build a visually clean "Card" for each metric
+    private JPanel createMetricCard(String title, JLabel valueLabel) {
+        JPanel card = new JPanel(new BorderLayout());
+        card.setBackground(new Color(60, 63, 65));
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(80, 80, 80), 1, true),
+                new EmptyBorder(15, 15, 15, 15)
+        ));
+
+        JLabel titleLabel = new JLabel(title);
+        titleLabel.setForeground(new Color(180, 180, 180));
+        titleLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
+
+        valueLabel.setForeground(Color.WHITE);
+        valueLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
+
+        card.add(titleLabel, BorderLayout.NORTH);
+        card.add(valueLabel, BorderLayout.SOUTH);
+
+        return card;
     }
 }

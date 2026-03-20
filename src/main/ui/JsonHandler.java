@@ -33,7 +33,9 @@ public class JsonHandler {
     // EFFECTS: loads portfolio from file to given list
     public void loadPortfolio(List<Asset> userPortfolio) {
         try {
-            userPortfolio = jsonReader.read();
+            List<Asset> loadedAssets = jsonReader.read();
+            userPortfolio.clear();
+            userPortfolio.addAll(loadedAssets);
             System.out.println("Loaded portfolio from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);

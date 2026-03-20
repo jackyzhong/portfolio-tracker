@@ -2,7 +2,6 @@ package gui;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 import model.Asset;
@@ -43,6 +42,10 @@ public class MainFrame extends JFrame {
     
     public void switchToCard(String cardName) {
         cardLayout.show(cardPanel, cardName);
+    }
+
+    public List<Asset> getPortfolio() {
+        return userPortfolio;
     }
 
 }

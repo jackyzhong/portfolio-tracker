@@ -1,6 +1,13 @@
 [
     {
         "unitPrice": 250,
+        "date": "2024-07-22",
+        "quantity": 50,
+        "dealType": "BUY",
+        "refAsset": "MSFT"
+    },
+    {
+        "unitPrice": 250,
         "date": "2024-06-30",
         "quantity": 50,
         "dealType": "BUY",
@@ -12,12 +19,5 @@
         "quantity": 10,
         "dealType": "SELL",
         "refAsset": "AAPL"
-    },
-    {
-        "unitPrice": 250,
-        "date": "2024-07-22",
-        "quantity": 50,
-        "dealType": "BUY",
-        "refAsset": "MSFT"
     }
 ]
