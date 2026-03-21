@@ -12,6 +12,12 @@ import java.util.List;
 import model.Asset;
 import ui.JsonHandler;
 
+/**
+ * Represents the home view of the app.
+ * User is shown portfolio stats (total capital deployed, realized proceeds, cash flow, positions)
+ * Load and Save buttons, and Summary of Assets
+ */
+
 @ExcludeFromJacocoGeneratedReport
 public class HomeView extends JPanel {
     private MainFrame parentFrame;
@@ -48,7 +54,6 @@ public class HomeView extends JPanel {
 
     private void actionListeners(MainFrame parentFrame, JPanel infoPanel, JPanel buttonPanel, JButton btnSummary,
             JButton btnLoad, JButton btnSave) {
-        // action listeners
         btnSummary.addActionListener(e -> {
             parentFrame.switchToCard("SUMMARY_SCREEN");
         });
@@ -72,8 +77,7 @@ public class HomeView extends JPanel {
         this.addComponentListener(new java.awt.event.ComponentAdapter() {
             @Override
             public void componentShown(java.awt.event.ComponentEvent e) {
-                refreshData(); // Recalculate all the math!
-                System.out.println("HomeView refreshed its data.");
+                refreshData();
             }
         });
     }

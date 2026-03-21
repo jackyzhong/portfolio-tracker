@@ -9,6 +9,8 @@ import java.util.List;
 
 import model.Asset;
 
+
+// Main window frame that holds the "cards" of each actual app screen
 @ExcludeFromJacocoGeneratedReport
 public class MainFrame extends JFrame {
 
@@ -20,7 +22,7 @@ public class MainFrame extends JFrame {
     public MainFrame(List<Asset> givenPortfolio) {
         userPortfolio = givenPortfolio;
 
-        super("Investment Ledger");
+        super("Portfolio Tracker");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1024,600);
         setLocationRelativeTo(null);
@@ -38,7 +40,7 @@ public class MainFrame extends JFrame {
         // add screens to cardPanel
         cardPanel.add("HOME_SCREEN", homeCard);
         cardPanel.add( "SUMMARY_SCREEN", summaryCard);
-        cardPanel.add(detailCard, "DETAILS_SCREEN");
+        cardPanel.add( "DETAILS_SCREEN",detailCard);
 
         // add the main cardPanel container to the window
         add(cardPanel);

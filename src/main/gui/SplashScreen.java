@@ -5,6 +5,7 @@ import javax.swing.*;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
+// Splash screen displaying visual element
 public class SplashScreen extends JWindow {
 
     public SplashScreen() {

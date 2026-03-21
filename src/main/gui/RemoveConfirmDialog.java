@@ -7,6 +7,8 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import java.awt.*;
 
 @ExcludeFromJacocoGeneratedReport
+
+// Confirmation dialog to be used when user wants to remove an item
 public class RemoveConfirmDialog extends JDialog {
     private boolean confirmed = false;
 

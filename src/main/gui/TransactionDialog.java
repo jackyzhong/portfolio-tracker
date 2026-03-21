@@ -11,13 +11,13 @@ import model.Asset;
 import model.Transaction;
 
 @ExcludeFromJacocoGeneratedReport
+// Dialog for user to create or edit a transaction within an Asset
 public class TransactionDialog extends JDialog {
     private Transaction resultTransaction = null;
 
     // REQUIRES: parentFrame to center over, refAsset to link the trade, 
     //           and existingTrade (can be null for "Add" mode)
     // EFFECTS: creates a form to input or edit transaction details
-    @SuppressWarnings("methodlength") // 30 lines
     public TransactionDialog(JFrame parentFrame, Asset refAsset, Transaction existingTrade) {
         super(parentFrame, existingTrade == null ? "Add Transaction" : "Edit Transaction", true);
         
@@ -51,7 +51,11 @@ public class TransactionDialog extends JDialog {
 
         editTransaction(existingTrade, typeCombo, amountInput, priceInput, dateInput);
 
-        // buttons
+        initButtons(refAsset, existingTrade, formPanel, typeCombo, amountInput, priceInput, dateInput);
+    }
+
+    private void initButtons(Asset refAsset, Transaction existingTrade, JPanel formPanel, JComboBox<String> typeCombo,
+            JTextField amountInput, JTextField priceInput, JTextField dateInput) {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JButton btnCancel = new JButton("Cancel");
         JButton btnSave = new JButton(existingTrade == null ? "Add" : "Save");

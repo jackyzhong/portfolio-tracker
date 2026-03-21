@@ -16,6 +16,7 @@ import model.Transaction;
  * Represents the detailed view of a single asset.
  * Displays aggregate performance metrics and a complete history of transactions.
  */
+
 @ExcludeFromJacocoGeneratedReport
 public class AssetDetailView extends JPanel {
     private MainFrame parentFrame;

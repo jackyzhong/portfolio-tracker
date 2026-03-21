@@ -7,6 +7,7 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import java.awt.*;
 
 @ExcludeFromJacocoGeneratedReport
+// Dialog box that asks user for asset ID to create a new asset.
 public class AddAssetDialog extends JDialog {
     private String assetName = null;
 
