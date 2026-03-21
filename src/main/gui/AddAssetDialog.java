@@ -1,8 +1,12 @@
 package gui;
 
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 
+@ExcludeFromJacocoGeneratedReport
 public class AddAssetDialog extends JDialog {
     private String assetName = null;
 
@@ -32,6 +36,18 @@ public class AddAssetDialog extends JDialog {
         JButton btnCancel = new JButton("Cancel");
         JButton btnAdd = new JButton("Add");
 
+        actionListeners(tickerInput, btnCancel, btnAdd);
+
+        buttonPanel.add(btnCancel);
+        buttonPanel.add(btnAdd);
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        // border for text not to touch window
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        add(mainPanel);
+    }
+
+    private void actionListeners(JTextField tickerInput, JButton btnCancel, JButton btnAdd) {
         // Action: User clicks Cancel
         btnCancel.addActionListener(e -> {
             assetName = null; 
@@ -51,14 +67,6 @@ public class AddAssetDialog extends JDialog {
 
         // use enter key to submit
         tickerInput.addActionListener(btnAdd.getActionListeners()[0]);
-
-        buttonPanel.add(btnCancel);
-        buttonPanel.add(btnAdd);
-        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
-
-        // border for text not to touch window
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        add(mainPanel);
     }
 
     // EFFECTS: Returns the typed string, or null if the user cancelled

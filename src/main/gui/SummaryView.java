@@ -2,27 +2,44 @@ package gui;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.JTableHeader;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.text.NumberFormat;
 import java.util.List;
 import model.Asset;
 
+/**
+ * Represents the summary view of the user's portfolio.
+ * Displays a list of all assets held and provides navigation to add, remove, or view details.
+ */
+@ExcludeFromJacocoGeneratedReport
 public class SummaryView extends JPanel {
     private MainFrame parentFrame;
     private JTable assetTable;
     private DefaultTableModel tableModel;
 
+    // Control Buttons
+    private JButton btnAddAsset;
+    private JButton btnRemoveAsset;
+    private JButton btnViewDetails;
+    private JButton btnHome;
+
+    // EFFECTS: Constructs the summary view with an asset table and action buttons
     public SummaryView(MainFrame parentFrame) {
         this.parentFrame = parentFrame;
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout());
 
-        // asset list (using JPanel)
-        JPanel infoPanel = new JPanel(new BorderLayout());
-        infoPanel.setBackground(new Color(60, 63, 65));
-        infoPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); 
+        setupLeftPanel();
+        setupRightPanel();
+        addActionListeners();
+        setupRefreshListener();
+    }
 
-        // table model
+    // MODIFIES: this
+    // EFFECTS: Initializes the asset table and scroll pane
+    private void setupLeftPanel() {
         String[] columnNames = {"Asset ID", "Units Held", "Total Cost Basis"};
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
@@ -34,140 +51,119 @@ public class SummaryView extends JPanel {
         assetTable = new JTable(tableModel);
         assetTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
-        // table style
-        assetTable.setBackground(new Color(60, 63, 65));
-        assetTable.setForeground(Color.WHITE);
-        assetTable.setGridColor(new Color(80, 80, 80));
-        assetTable.setRowHeight(30);
-        
-        // highlight when clicking row
-        assetTable.setSelectionBackground(new Color(75, 110, 175)); 
-        assetTable.setSelectionForeground(Color.WHITE);
-
-        // header style
-        JTableHeader header = assetTable.getTableHeader();
-        header.setBackground(new Color(45, 45, 45));
-        header.setForeground(Color.WHITE);
-        header.setPreferredSize(new Dimension(100, 35));
-
-        // enable scrolling for table
         JScrollPane scrollPane = new JScrollPane(assetTable);
-        scrollPane.getViewport().setBackground(new Color(60, 63, 65)); 
-        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(80, 80, 80))); 
+        add(scrollPane, BorderLayout.CENTER);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Initializes the right-side control buttons
+    private void setupRightPanel() {
+        JPanel buttonPanel = new JPanel(new GridLayout(4, 1));
         
-        infoPanel.add(scrollPane, BorderLayout.CENTER);
-
-        // navigation and action buttons
-        JPanel buttonPanel = new JPanel(new GridLayout(4, 1, 0, 20));
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(40, 20, 40, 20));
-
-        JButton btnAddAsset = new JButton("Add Asset");
-        JButton btnRemoveAsset = new JButton("Remove Asset");
-        JButton btnViewDetails = new JButton("View Details");
-        JButton btnHome = new JButton("Return Home");
-
-        // action listeners
-        btnHome.addActionListener(e -> {
-            parentFrame.switchToCard("HOME_SCREEN");
-        });
-        
-        btnViewDetails.addActionListener(e -> {
-             int selectedRow = assetTable.getSelectedRow();
-             if (selectedRow == -1) {
-                 // show warning if nothing selected
-                 JOptionPane.showMessageDialog(this, "Please select an asset from the list first.", "No Selection", JOptionPane.WARNING_MESSAGE);
-             } else {
-                 String assetName = (String) tableModel.getValueAt(selectedRow, 0);
-                 System.out.println("User wants to view details for: " + assetName);
-                 // TODO: parentFrame.switchToCard("DETAILS_SCREEN");
-             }
-        });
-
-        btnRemoveAsset.addActionListener(e -> {
-            // get the selected row index from the JTable
-            int selectedRow = assetTable.getSelectedRow();
-            
-            // -1 means no row is currently highlighted
-            if (selectedRow == -1) {
-                JOptionPane.showMessageDialog(this, 
-                    "Please select an asset from the list first.", 
-                    "No Selection", 
-                    JOptionPane.WARNING_MESSAGE);
-                return; // Stop running the method here
-            }
-
-            // confirm dialog
-            RemoveConfirmDialog confirmDialog = new RemoveConfirmDialog(parentFrame);
-
-            confirmDialog.setVisible(true);
-
-            if (confirmDialog.isConfirmed()) {
-                String assetName = (String) tableModel.getValueAt(selectedRow, 0);
-                List<Asset> portfolio = parentFrame.getPortfolio();
-                portfolio.removeIf(asset -> asset.getName().equals(assetName));
-                refreshData();
-                
-                System.out.println("Removed asset: " + assetName);
-            }
-        });
-
-        btnAddAsset.addActionListener(e -> {
-            AddAssetDialog addDialog = new AddAssetDialog(parentFrame);
-            addDialog.setVisible(true); 
-
-            String newTicker = addDialog.getAssetName();
-
-            // if user typed something and didn't click cancel
-            if (newTicker != null) {
-                java.util.List<model.Asset> portfolio = parentFrame.getPortfolio();
-                
-                // prevent duplicate assets
-                boolean exists = false;
-                for (model.Asset a : portfolio) {
-                    if (a.getName().equals(newTicker)) {
-                        exists = true;
-                        break;
-                    }
-                }
-
-                if (exists) {
-                    JOptionPane.showMessageDialog(this, 
-                        "Asset " + newTicker + " is already in your portfolio.", 
-                        "Duplicate Asset", 
-                        JOptionPane.WARNING_MESSAGE);
-                } else {
-                    // Create the new asset and add it to the source of truth
-                    model.Asset newAsset = new model.Asset(newTicker);
-                    portfolio.add(newAsset);
-                    
-                    // Refresh the JTable so the new blank asset instantly appears
-                    refreshData();
-                    System.out.println("Added new asset: " + newTicker);
-                }
-            }
-        });
+        btnAddAsset = new JButton("Add Asset");
+        btnRemoveAsset = new JButton("Remove Asset");
+        btnViewDetails = new JButton("View Details");
+        btnHome = new JButton("Return Home");
 
         buttonPanel.add(btnAddAsset);
         buttonPanel.add(btnRemoveAsset);
         buttonPanel.add(btnViewDetails);
         buttonPanel.add(btnHome);
 
-        add(infoPanel, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.EAST);
+    }
 
-        // listener to refresh data automatically whenever this screen is shown
+    // MODIFIES: this, parentFrame
+    // EFFECTS: Attaches behavior to all action buttons
+    private void addActionListeners() {
+        btnHome.addActionListener(e -> parentFrame.switchToCard("HOME_SCREEN"));
+        viewDetailsListener();
+        removeAssetListener();
+        addAssetListener();
+    }
+
+    // MODIFIES: parentFrame
+    // EFFECTS: Switches view to asset details if an asset is selected
+    private void viewDetailsListener() {
+        btnViewDetails.addActionListener(e -> {
+            int selectedRow = assetTable.getSelectedRow();
+            if (selectedRow == -1) {
+                JOptionPane.showMessageDialog(this, "Please select an asset.");
+                return;
+            }
+            
+            String assetName = (String) tableModel.getValueAt(selectedRow, 0);
+            Asset selectedAsset = parentFrame.getPortfolio().stream()
+                    .filter(a -> a.getName().equals(assetName))
+                    .findFirst().orElse(null);
+
+            if (selectedAsset != null) {
+                parentFrame.getDetailView().setAsset(selectedAsset);
+                parentFrame.switchToCard("DETAILS_SCREEN");
+            }
+        });
+    }
+
+    // MODIFIES: this, parentFrame
+    // EFFECTS: Removes the selected asset after confirmation
+    private void removeAssetListener() {
+        btnRemoveAsset.addActionListener(e -> {
+            int selectedRow = assetTable.getSelectedRow();
+            if (selectedRow == -1) {
+                JOptionPane.showMessageDialog(this, "Please select an asset.");
+                return;
+            }
+
+            RemoveConfirmDialog confirmDialog = new RemoveConfirmDialog(parentFrame);
+            confirmDialog.setVisible(true);
+
+            if (confirmDialog.isConfirmed()) {
+                String assetName = (String) tableModel.getValueAt(selectedRow, 0);
+                parentFrame.getPortfolio().removeIf(asset -> asset.getName().equals(assetName));
+                refreshData();
+            }
+        });
+    }
+
+    // MODIFIES: this, parentFrame
+    // EFFECTS: Prompts for a new asset name and adds it to the portfolio if unique
+    private void addAssetListener() {
+        btnAddAsset.addActionListener(e -> {
+            AddAssetDialog addDialog = new AddAssetDialog(parentFrame);
+            addDialog.setVisible(true); 
+
+            String newTicker = addDialog.getAssetName();
+            if (newTicker != null) {
+                List<Asset> portfolio = parentFrame.getPortfolio();
+                
+                // One-line check if the asset already exists in the list
+                boolean exists = portfolio.stream().anyMatch(a -> a.getName().equals(newTicker));
+
+                if (exists) {
+                    JOptionPane.showMessageDialog(this, "Asset already exists.");
+                } else {
+                    portfolio.add(new Asset(newTicker));
+                    refreshData();
+                }
+            }
+        });
+    }
+
+    // MODIFIES: this
+    // EFFECTS: Adds a listener to refresh data when the panel is shown
+    private void setupRefreshListener() {
         this.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
             public void componentShown(java.awt.event.ComponentEvent e) {
                 refreshData();
             }
         });
     }
 
-    // EFFECTS: Clears the table and populates it with the latest data from the portfolio
+    // MODIFIES: this
+    // EFFECTS: Clears the table and populates it with the latest portfolio data
     public void refreshData() {
-        // Clear all existing rows so we don't duplicate data
         tableModel.setRowCount(0);
-
         List<Asset> portfolio = parentFrame.getPortfolio();
         NumberFormat formatter = NumberFormat.getCurrencyInstance();
 

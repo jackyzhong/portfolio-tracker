@@ -1,8 +1,12 @@
 package gui;
 
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 
+@ExcludeFromJacocoGeneratedReport
 public class RemoveConfirmDialog extends JDialog {
     private boolean confirmed = false;
 
@@ -27,6 +31,16 @@ public class RemoveConfirmDialog extends JDialog {
         JButton btnCancel = new JButton("Cancel");
         JButton btnRemove = new JButton("Remove");
 
+        actionListeners(btnCancel, btnRemove);
+
+        buttonPanel.add(btnCancel);
+        buttonPanel.add(btnRemove);
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        add(mainPanel);
+    }
+
+    private void actionListeners(JButton btnCancel, JButton btnRemove) {
         // user clicks cancel
         btnCancel.addActionListener(e -> {
             confirmed = false;
@@ -38,12 +52,6 @@ public class RemoveConfirmDialog extends JDialog {
             confirmed = true;
             dispose();
         });
-
-        buttonPanel.add(btnCancel);
-        buttonPanel.add(btnRemove);
-        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
-
-        add(mainPanel);
     }
 
     // EFFECTS: Returns true if the user clicked "Remove", false otherwise

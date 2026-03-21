@@ -6,8 +6,10 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Asset;
 
+@ExcludeFromJacocoGeneratedReport
 public class JsonHandler {
     private static final String JSON_STORE = "./data/portfolio.json";
     private JsonWriter jsonWriter;

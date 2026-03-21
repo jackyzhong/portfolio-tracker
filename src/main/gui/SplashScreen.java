@@ -2,6 +2,9 @@ package gui;
 
 import javax.swing.*;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
+@ExcludeFromJacocoGeneratedReport
 public class SplashScreen extends JWindow {
 
     public SplashScreen() {

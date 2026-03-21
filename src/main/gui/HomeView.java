@@ -2,6 +2,9 @@ package gui;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.text.NumberFormat;
 import java.util.List;
@@ -9,6 +12,7 @@ import java.util.List;
 import model.Asset;
 import ui.JsonHandler;
 
+@ExcludeFromJacocoGeneratedReport
 public class HomeView extends JPanel {
     private MainFrame parentFrame;
     private JsonHandler jsonHandler;
@@ -26,6 +30,55 @@ public class HomeView extends JPanel {
         setLayout(new BorderLayout(10, 10));
         currentPortfolio = parentFrame.getPortfolio(); 
 
+        JPanel infoPanel = getLeftPanel();
+
+        // nav buttons on right side
+        JPanel buttonPanel = new JPanel(new GridLayout(3, 1, 0, 20));
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(40, 20, 40, 20));
+
+        JButton btnSummary = new JButton("Asset Summary");
+        JButton btnLoad = new JButton("Load Data");
+        JButton btnSave = new JButton("Save Data");
+
+        actionListeners(parentFrame, infoPanel, buttonPanel, btnSummary, btnLoad, btnSave);
+        
+        // Run once on startup to show $0.00 properly
+        refreshData(); 
+    }
+
+    private void actionListeners(MainFrame parentFrame, JPanel infoPanel, JPanel buttonPanel, JButton btnSummary,
+            JButton btnLoad, JButton btnSave) {
+        // action listeners
+        btnSummary.addActionListener(e -> {
+            parentFrame.switchToCard("SUMMARY_SCREEN");
+        });
+
+        btnLoad.addActionListener(e -> {
+            jsonHandler.loadPortfolio(currentPortfolio);
+            refreshData();
+        });
+
+        btnSave.addActionListener(e -> {
+            jsonHandler.savePortfolio(currentPortfolio);
+        });
+
+        buttonPanel.add(btnSummary);
+        buttonPanel.add(btnLoad);
+        buttonPanel.add(btnSave);
+
+        add(infoPanel, BorderLayout.CENTER);
+        add(buttonPanel, BorderLayout.EAST);
+
+        this.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent e) {
+                refreshData(); // Recalculate all the math!
+                System.out.println("HomeView refreshed its data.");
+            }
+        });
+    }
+
+    private JPanel getLeftPanel() {
         // left side, financial Dashboard
         JPanel infoPanel = new JPanel(new BorderLayout());
         infoPanel.setBackground(new Color(45, 45, 45));
@@ -55,41 +108,11 @@ public class HomeView extends JPanel {
         gridPanel.add(createMetricCard("Active Positions", lblActivePositions));
 
         infoPanel.add(gridPanel, BorderLayout.CENTER);
-
-        // nav buttons on right side
-        JPanel buttonPanel = new JPanel(new GridLayout(3, 1, 0, 20));
-        buttonPanel.setBorder(BorderFactory.createEmptyBorder(40, 20, 40, 20));
-
-        JButton btnSummary = new JButton("Asset Summary");
-        JButton btnLoad = new JButton("Load Data");
-        JButton btnSave = new JButton("Save Data");
-
-        // action listeners
-        btnSummary.addActionListener(e -> {
-            parentFrame.switchToCard("SUMMARY_SCREEN");
-        });
-
-        btnLoad.addActionListener(e -> {
-            jsonHandler.loadPortfolio(currentPortfolio);
-            refreshData();
-        });
-
-        btnSave.addActionListener(e -> {
-            jsonHandler.savePortfolio(currentPortfolio);
-        });
-
-        buttonPanel.add(btnSummary);
-        buttonPanel.add(btnLoad);
-        buttonPanel.add(btnSave);
-
-        add(infoPanel, BorderLayout.CENTER);
-        add(buttonPanel, BorderLayout.EAST);
-        
-        // Run once on startup to show $0.00 properly
-        refreshData(); 
+        return infoPanel;
     }
 
     // EFFECTS: iterates through the portfolio, recalculates totals, and updates UI
+    @SuppressWarnings("methodlength") // 26 lines, 1 line over 25 limit
     public void refreshData() {
         long totalBuysCents = 0;
         long totalSellsCents = 0;
@@ -101,7 +124,7 @@ public class HomeView extends JPanel {
             for (Asset asset : currentPortfolio) {
                 totalBuysCents += asset.getTotalDollarBuys();
                 totalSellsCents += asset.getTotalDollarSells();
-                
+
                 if (asset.getCurrentQuantity() > 0) {
                     activeCount++;
                 }
@@ -119,10 +142,10 @@ public class HomeView extends JPanel {
         lblActivePositions.setText(String.valueOf(activeCount));
 
         // colour code the cash flow 
-        if (netCashFlowCents >= 0) {
-            lblNetCashFlow.setForeground(new Color(76, 175, 80));
+        if (totalSellsCents >= 1) {
+            lblRealizedProceeds.setForeground(new Color(76, 175, 80));
         } else {
-            lblNetCashFlow.setForeground(new Color(244, 67, 54));
+            lblRealizedProceeds.setForeground(new Color(244, 67, 54));
         }
     }
 

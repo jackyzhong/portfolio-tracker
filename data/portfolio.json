@@ -7,6 +7,20 @@
         "refAsset": "MSFT"
     },
     {
+        "unitPrice": 35500,
+        "date": "2026-03-08",
+        "quantity": 100,
+        "dealType": "BUY",
+        "refAsset": "GOOGL"
+    },
+    {
+        "unitPrice": 40000,
+        "date": "2026-03-20",
+        "quantity": 20,
+        "dealType": "SELL",
+        "refAsset": "GOOGL"
+    },
+    {
         "unitPrice": 250,
         "date": "2024-06-30",
         "quantity": 50,
@@ -14,10 +28,24 @@
         "refAsset": "AAPL"
     },
     {
-        "unitPrice": 300,
+        "unitPrice": 30000,
         "date": "2026-03-01",
-        "quantity": 10,
+        "quantity": 60,
         "dealType": "SELL",
         "refAsset": "AAPL"
+    },
+    {
+        "unitPrice": 20000,
+        "date": "2026-03-20",
+        "quantity": 70,
+        "dealType": "BUY",
+        "refAsset": "AAPL"
+    },
+    {
+        "unitPrice": 25000,
+        "date": "2024-01-16",
+        "quantity": 500,
+        "dealType": "BUY",
+        "refAsset": "SPY"
     }
 ]
