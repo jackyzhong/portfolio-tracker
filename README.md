@@ -89,3 +89,7 @@ Asset summary data refreshed.
 Fri Mar 27 01:17:55 PDT 2026
 Screen HOME_SCREEN shown.
 ```
+
+
+## Proposed Improvements
+If I had more time to work on the project, I would refactor the application to introduce a dedicated Portfolio class rather than managing the portfolio as a standard list inside the MainFrame. Currently, portfolio-wide calculations—such as total capital deployed, net cash flow, and duplicate asset validation—are handled directly within the GUI components (HomeView and SummaryView). By creating a Portfolio class to encapsulate the list, I could extract this business logic out of the presentation layer. This adheres better to the Single Responsibility Principle, making the GUI classes responsible only for rendering data and capturing user input.
