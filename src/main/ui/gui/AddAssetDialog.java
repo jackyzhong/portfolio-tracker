@@ -1,4 +1,4 @@
-package gui;
+package ui.gui;
 
 import javax.swing.*;
 
@@ -47,7 +47,9 @@ public class AddAssetDialog extends JDialog {
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         add(mainPanel);
     }
-
+    
+    // REQUIRES: Buttons initialized
+    // EFFECTS: Assigns action listeners to each button initialized in constructor 
     private void actionListeners(JTextField tickerInput, JButton btnCancel, JButton btnAdd) {
         // Action: User clicks Cancel
         btnCancel.addActionListener(e -> {

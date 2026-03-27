@@ -1,4 +1,4 @@
-package gui;
+package ui.gui;
 
 import javax.swing.*;
 
@@ -54,6 +54,7 @@ public class TransactionDialog extends JDialog {
         initButtons(refAsset, existingTrade, formPanel, typeCombo, amountInput, priceInput, dateInput);
     }
 
+    // EFFECTS: Initializes the buttons for transaction dialog
     private void initButtons(Asset refAsset, Transaction existingTrade, JPanel formPanel, JComboBox<String> typeCombo,
             JTextField amountInput, JTextField priceInput, JTextField dateInput) {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -69,6 +70,7 @@ public class TransactionDialog extends JDialog {
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
+    // EFFECTS: Prepares the textboxes inside the transaction dialog if Edit Transaction is selected
     private void editTransaction(Transaction existingTrade, JComboBox<String> typeCombo, JTextField amountInput,
             JTextField priceInput, JTextField dateInput) {
         // pre-fill data if Editing
@@ -89,6 +91,8 @@ public class TransactionDialog extends JDialog {
         }
     }
 
+    // REQUIRES: Buttons initialized
+    // EFFECTS: Assigns action listeners to each button initialized in constructor 
     private void actionListeners(Asset refAsset, JComboBox<String> typeCombo, JTextField amountInput, 
             JTextField priceInput, JTextField dateInput, JButton btnCancel, JButton btnSave) {
 
@@ -100,6 +104,8 @@ public class TransactionDialog extends JDialog {
         saveListener(refAsset, typeCombo, amountInput, priceInput, dateInput, btnSave);
     }
 
+    // REQUIRES: Save button initialized
+    // EFFECTS: Assigns listener activity to the save button
     private void saveListener(Asset refAsset, JComboBox<String> typeCombo, JTextField amountInput, 
             JTextField priceInput, JTextField dateInput, JButton btnSave) {
         btnSave.addActionListener(e -> {

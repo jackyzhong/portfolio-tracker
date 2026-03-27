@@ -1,4 +1,4 @@
-package gui;
+package ui.gui;
 
 import javax.swing.*;
 
@@ -42,6 +42,9 @@ public class RemoveConfirmDialog extends JDialog {
         add(mainPanel);
     }
 
+
+    // REQUIRES: Buttons initialized
+    // EFFECTS: Assigns action listeners to each button initialized in constructor 
     private void actionListeners(JButton btnCancel, JButton btnRemove) {
         // user clicks cancel
         btnCancel.addActionListener(e -> {

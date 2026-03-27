@@ -1,4 +1,4 @@
-package gui;
+package ui.gui;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -52,6 +52,8 @@ public class HomeView extends JPanel {
         refreshData(); 
     }
 
+    // REQUIRES: Buttons initialized
+    // EFFECTS: Assigns action listeners to each button initialized in constructor 
     private void actionListeners(MainFrame parentFrame, JPanel infoPanel, JPanel buttonPanel, JButton btnSummary,
             JButton btnLoad, JButton btnSave) {
         btnSummary.addActionListener(e -> {
@@ -82,6 +84,7 @@ public class HomeView extends JPanel {
         });
     }
 
+    // EFFECTS: Sets up left panel of the home view with financial dash
     private JPanel getLeftPanel() {
         // left side, financial Dashboard
         JPanel infoPanel = new JPanel(new BorderLayout());

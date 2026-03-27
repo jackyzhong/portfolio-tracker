@@ -5,8 +5,8 @@ import javax.swing.Timer;
 import java.util.ArrayList;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
-import gui.MainFrame;
-import gui.SplashScreen;
+import ui.gui.MainFrame;
+import ui.gui.SplashScreen;
 
 @ExcludeFromJacocoGeneratedReport
 public class Main {

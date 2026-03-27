@@ -1,4 +1,4 @@
-package gui;
+package ui.gui;
 
 import javax.swing.*;
 
@@ -20,9 +20,8 @@ public class MainFrame extends JFrame {
     private AssetDetailView detailCard;
 
     public MainFrame(List<Asset> givenPortfolio) {
-        userPortfolio = givenPortfolio;
-
         super("Portfolio Tracker");
+        userPortfolio = givenPortfolio;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1024,600);
         setLocationRelativeTo(null);
@@ -39,8 +38,8 @@ public class MainFrame extends JFrame {
 
         // add screens to cardPanel
         cardPanel.add("HOME_SCREEN", homeCard);
-        cardPanel.add( "SUMMARY_SCREEN", summaryCard);
-        cardPanel.add( "DETAILS_SCREEN",detailCard);
+        cardPanel.add("SUMMARY_SCREEN", summaryCard);
+        cardPanel.add("DETAILS_SCREEN",detailCard);
 
         // add the main cardPanel container to the window
         add(cardPanel);
@@ -49,6 +48,7 @@ public class MainFrame extends JFrame {
         cardLayout.show(cardPanel, "HOME_SCREEN");
     }
     
+    // EFFECTS: Displays the given cardPanel
     public void switchToCard(String cardName) {
         cardLayout.show(cardPanel, cardName);
     }

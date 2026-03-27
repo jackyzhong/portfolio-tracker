@@ -8,7 +8,7 @@
     },
     {
         "unitPrice": 300,
-        "date": "2026-03-20",
+        "date": "2026-03-21",
         "quantity": 10,
         "dealType": "SELL",
         "refAsset": "NVDA"

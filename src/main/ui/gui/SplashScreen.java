@@ -1,4 +1,4 @@
-package gui;
+package ui.gui;
 
 import javax.swing.*;
 
@@ -18,10 +18,12 @@ public class SplashScreen extends JWindow {
         add(imageLabel);
     }
 
+    // EFFECTS: Show the splash screen by changing visibility to true
     public void showSplash() {
         setVisible(true);
     }
 
+    // EFFECTS: Hides splash screen by changing visibility to false and disposing Window
     public void hideSplash() {
         setVisible(false);
         dispose(); 
