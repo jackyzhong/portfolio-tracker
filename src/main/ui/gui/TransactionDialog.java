@@ -8,6 +8,8 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import model.Asset;
+import model.EventLog;
+import model.Event;
 import model.Transaction;
 
 @ExcludeFromJacocoGeneratedReport
@@ -52,6 +54,9 @@ public class TransactionDialog extends JDialog {
         editTransaction(existingTrade, typeCombo, amountInput, priceInput, dateInput);
 
         initButtons(refAsset, existingTrade, formPanel, typeCombo, amountInput, priceInput, dateInput);
+
+        String eventName = "User opened transaction dialog for asset";
+        EventLog.getInstance().logEvent(new Event(eventName));
     }
 
     // EFFECTS: Initializes the buttons for transaction dialog
@@ -73,6 +78,7 @@ public class TransactionDialog extends JDialog {
     // EFFECTS: Prepares the textboxes inside the transaction dialog if Edit Transaction is selected
     private void editTransaction(Transaction existingTrade, JComboBox<String> typeCombo, JTextField amountInput,
             JTextField priceInput, JTextField dateInput) {
+
         // pre-fill data if Editing
         if (existingTrade != null) {
             // capitalize first letter so it matches the dropdown options
@@ -89,6 +95,9 @@ public class TransactionDialog extends JDialog {
             // Default to today's date for convenience when adding new
             dateInput.setText(LocalDate.now().toString());
         }
+
+        String eventName = "User editing transaction data for asset"; 
+        EventLog.getInstance().logEvent(new Event(eventName));
     }
 
     // REQUIRES: Buttons initialized
@@ -106,8 +115,13 @@ public class TransactionDialog extends JDialog {
 
     // REQUIRES: Save button initialized
     // EFFECTS: Assigns listener activity to the save button
+    @SuppressWarnings("methodlength") // 26 lines, due to EventLog
     private void saveListener(Asset refAsset, JComboBox<String> typeCombo, JTextField amountInput, 
             JTextField priceInput, JTextField dateInput, JButton btnSave) {
+
+        String eventName = "User saved transaction dialog for asset"; 
+        EventLog.getInstance().logEvent(new Event(eventName));
+
         btnSave.addActionListener(e -> {
             try {
                 // Parse the data

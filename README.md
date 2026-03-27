@@ -45,3 +45,47 @@
 - You can save the state of my application by clicking Save Data on the Home Screen.
 
 - You can reload the state of my application by clicking "Load Data" on the Home Screen.
+
+
+## Sample Event Log
+
+```
+Event Log:
+
+Fri Mar 27 01:17:39 PDT 2026
+User opened removal dialog for asset
+Fri Mar 27 01:17:40 PDT 2026
+Screen SUMMARY_SCREEN shown.
+Fri Mar 27 01:17:40 PDT 2026
+Asset summary data refreshed.
+Fri Mar 27 01:17:43 PDT 2026
+Asset summary data refreshed.
+Fri Mar 27 01:17:45 PDT 2026
+Updated asset summary for asset
+Fri Mar 27 01:17:45 PDT 2026
+Refreshed data for asset
+Fri Mar 27 01:17:45 PDT 2026
+Screen DETAILS_SCREEN shown.
+Fri Mar 27 01:17:46 PDT 2026
+User editing transaction data for asset
+Fri Mar 27 01:17:46 PDT 2026
+User saved transaction dialog for asset
+Fri Mar 27 01:17:46 PDT 2026
+User opened transaction dialog for asset
+Fri Mar 27 01:17:48 PDT 2026
+User editing transaction data for asset
+Fri Mar 27 01:17:48 PDT 2026
+User saved transaction dialog for asset
+Fri Mar 27 01:17:48 PDT 2026
+User opened transaction dialog for asset
+Fri Mar 27 01:17:53 PDT 2026
+Updated asset summary for asset
+Fri Mar 27 01:17:53 PDT 2026
+Refreshed data for asset
+Fri Mar 27 01:17:54 PDT 2026
+Screen SUMMARY_SCREEN shown.
+Fri Mar 27 01:17:54 PDT 2026
+Asset summary data refreshed.
+Fri Mar 27 01:17:55 PDT 2026
+Screen HOME_SCREEN shown.
+```

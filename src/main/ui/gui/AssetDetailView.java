@@ -11,6 +11,8 @@ import java.time.format.DateTimeFormatter;
 
 import model.Asset;
 import model.Transaction;
+import model.Event;
+import model.EventLog;
 
 /**
  * Represents the detailed view of a single asset.
@@ -130,6 +132,9 @@ public class AssetDetailView extends JPanel {
                 refreshData(); 
             }
         });
+
+        String eventName = "User opened removal dialog for asset";
+        EventLog.getInstance().logEvent(new Event(eventName));
     }
 
     // EFFECTS: Assembles the left side of the screen containing summary and table
@@ -191,6 +196,7 @@ public class AssetDetailView extends JPanel {
 
     // MODIFIES: this
     // EFFECTS: Recalculates summary metrics and populates the transaction table
+    @SuppressWarnings("methodlength") // 27 lines, additional for EventLog
     private void refreshData() {
         if (currentAsset == null) {
             return;
@@ -222,6 +228,9 @@ public class AssetDetailView extends JPanel {
         }
 
         updateSummaryLabels(totalBuyUnits, totalSellUnits, moneyFormatter);
+
+        String eventName = "Refreshed data for asset"; 
+        EventLog.getInstance().logEvent(new Event(eventName));
     }
 
     // MODIFIES: this
@@ -243,5 +252,8 @@ public class AssetDetailView extends JPanel {
         lblTotalUnits.setText(String.valueOf(currentUnits));
         lblAvgCost.setText(formatter.format(avgCostPerUnitCents / 100.0));
         lblRealizedPnL.setText(formatter.format(realizedPnLCents / 100.0));
+
+        String eventName = "Updated asset summary for asset"; 
+        EventLog.getInstance().logEvent(new Event(eventName));
     }
 }

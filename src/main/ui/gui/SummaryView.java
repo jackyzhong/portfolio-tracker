@@ -9,6 +9,8 @@ import java.awt.*;
 import java.text.NumberFormat;
 import java.util.List;
 import model.Asset;
+import model.EventLog;
+import model.Event;
 
 /**
  * Represents the summary view of the user's portfolio.
@@ -175,5 +177,7 @@ public class SummaryView extends JPanel {
                 tableModel.addRow(new Object[]{name, units, costBasis});
             }
         }
+
+        EventLog.getInstance().logEvent(new Event("Asset summary data refreshed."));
     }
 }
